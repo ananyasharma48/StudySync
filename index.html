@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+        content="Organize assignments, prioritize studying, and track academic progress.">
+
+  <title>StudySync</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+  <header>
+    <h1>StudySync</h1>
+    <p>Plan smarter. Study better.</p>
+  </header>
+
+  <main>
+
+    <section class="form-section">
+      <h2>Add Assignment</h2>
+
+      <form id="assignmentForm" novalidate>
+
+        <label for="subject">Subject</label>
+        <input type="text" id="subject"
+               placeholder="AP Biology" maxlength="50" required>
+
+        <label for="assignmentName">Assignment Name</label>
+        <input type="text" id="assignmentName"
+               placeholder="Unit 5 Review" maxlength="80" required>
+
+        <label for="studyTime">Estimated Study Time (minutes)</label>
+        <input type="number" id="studyTime"
+               min="1" max="600" step="1" required>
+
+        <label for="difficulty">Difficulty Level</label>
+        <select id="difficulty" required>
+          <option value="">Select difficulty</option>
+          <option value="Easy">Easy</option>
+          <option value="Medium">Medium</option>
+          <option value="Hard">Hard</option>
+        </select>
+
+        <label for="daysLeft">Days Until Deadline (0 = today)</label>
+        <input type="number" id="daysLeft"
+               min="0" max="365" step="1" required>
+
+        <button type="submit">Add Assignment</button>
+
+      </form>
+
+      <p id="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="summary-section">
+      <h2>Study Dashboard</h2>
+
+      <div class="stats">
+        <div class="stat">
+          <h3>Total Assignments</h3>
+          <p id="totalAssignments">0</p>
+        </div>
+
+        <div class="stat">
+          <h3>Completed</h3>
+          <p id="completedAssignments">0</p>
+        </div>
+
+        <div class="stat">
+          <h3>Remaining Study Time</h3>
+          <p id="remainingTime">0 minutes</p>
+        </div>
+
+        <div class="stat">
+          <h3>Completion</h3>
+          <p id="completionRate">0%</p>
+        </div>
+      </div>
+
+      <div class="recommendation">
+        <h3>What should I study first?</h3>
+        <p id="recommendation" aria-live="polite">
+          Add an assignment to get started.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="assignment-section">
+      <h2>My Assignments</h2>
+
+      <p id="emptyMessage">No assignments added yet.</p>
+
+      <ul id="assignmentList"></ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>StudySync | Student Study Planner</p>
+  </footer>
+
+</body>
+</html>
